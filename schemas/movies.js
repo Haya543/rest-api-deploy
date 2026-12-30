@@ -1,4 +1,4 @@
-const z = require('zod')
+import z from 'zod'
 
 const movieSchema = z.object({
   title: z.string({
@@ -21,15 +21,13 @@ const movieSchema = z.object({
   )
 })
 
-function validateMovie (object) {
+export function validateMovie (object) {
   return movieSchema.safeParse(object)
 }
 
-function validatePartialMovie (object) {
+export function validatePartialMovie (object) {
   // Sin el default(5): si no mandan rate, se conserva el que ya tenía la película
   return movieSchema.partial().extend({
     rate: z.number().min(0).max(10).optional()
   }).safeParse(object)
 }
-
-module.exports = { validateMovie, validatePartialMovie }
