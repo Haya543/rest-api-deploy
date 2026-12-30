@@ -9,7 +9,7 @@ const ACCEPTED_ORGINS = [
 
 export const corsMiddleware = ({ acceptedOrigins = ACCEPTED_ORGINS } = {}) => cors({
   origin: (origin, callback) => {
-    if (ACCEPTED_ORGINS.includes(origin)) { return callback(null, true) }
+    if (acceptedOrigins.includes(origin)) { return callback(null, true) }
 
     if (!origin) { return callback(null, true) }
 

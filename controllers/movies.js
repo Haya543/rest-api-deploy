@@ -1,5 +1,5 @@
-import { MovieModel } from '../models/movie'
-import { validateMovie, validatePartialMovie } from '../schemas/movies'
+import { MovieModel } from '../models/movie.js'
+import { validateMovie, validatePartialMovie } from '../schemas/movies.js'
 
 export class MovieController {
   static async getAll (req, res) {
@@ -46,6 +46,8 @@ export class MovieController {
     }
 
     const updateMovie = await MovieModel.update({ id, input: result.data })
+
+    if (updateMovie === false) return res.status(404).json({ message: 'Movie not found' })
 
     return res.json(updateMovie)
   }
